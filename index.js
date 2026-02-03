@@ -21,7 +21,6 @@ function createTask(){
     const desc = document.getElementById('descInp');
     const setDate = document.getElementById('setDateInp');
     const dueDate = document.getElementById('dueDateInp');
-    const taskSubmit = document.getElementById('taskSubmit');
     class task {
         
         constructor(title,desc,setDate,dueDate){
@@ -33,17 +32,54 @@ function createTask(){
         }
     }
     let currTask = new task(title,desc,setDate,dueDate);
-    console.log(currTask);
-    alert(`${currTask.title} \n${currTask.desc}\n${currTask.setDate}\n${currTask.dueDate}`);
-    console.log("Done");
-    console.log(currTask);
-    if (currTask.title !== ''){
-        alert(`Title: ${currTask.title} \nDescription: ${currTask.desc}\nSet Date: ${currTask.setDate}\nDue Date: ${currTask.dueDate}`);
-         
-    }
-    else{
+    if (currTask.title.trim() === ''){
         alert("Title Required");
+        return;
     }
+    const taskHolder = document.getElementById('taskholder');
+    const taskList = document.querySelector('.tasklists');
+    const taskCard = document.createElement('div');
+    taskCard.className = 'tasktask';
+
+    const taskImg = document.createElement('div');
+    taskImg.className = 'taskimg';
+    taskImg.addEventListener('click', () => {
+        taskImg.classList.toggle('is-complete');
+    });
+
+    const taskDetails = document.createElement('div');
+    taskDetails.className = 'taskdeets';
+
+    const taskTitle = document.createElement('h4');
+    taskTitle.className = 'taskTitle';
+    taskTitle.textContent = currTask.title;
+
+    const taskDueDate = document.createElement('h5');
+    taskDueDate.className = 'date';
+    taskDueDate.textContent = currTask.dueDate
+        ? `Due Date: ${currTask.dueDate}`
+        : 'Due Date: Not set';
+
+    taskDetails.appendChild(taskTitle);
+    taskDetails.appendChild(taskDueDate);
+
+    if (currTask.desc.trim() !== ''){
+        const taskDesc = document.createElement('p');
+        taskDesc.className = 'taskdesc';
+        taskDesc.textContent = currTask.desc;
+        taskDetails.appendChild(taskDesc);
+    }
+
+    if (currTask.setDate){
+        taskCard.setAttribute('data-set-date', currTask.setDate);
+    }
+
+    taskCard.appendChild(taskImg);
+    taskCard.appendChild(taskDetails);
+    taskList.appendChild(taskCard);
+
+    taskHolder.style.display = 'flex';
+    title.closest('form').reset();
 }
 let body = document.getElementsByTagName('body')[0];
 body.addEventListener('keypress', (event) => {
@@ -52,19 +88,5 @@ body.addEventListener('keypress', (event) => {
     }
 })
 
-let taskTick = document.getElementById('taskimg');
-taskTick.addEventListener("click", function(){
-    // if (taskTick.style.backgroundColor === "#ffffff"){
-    //     taskTick.style.backgroundColor = "#000000";
-    // }
-    // else{
-    if (taskTick.style.backgroundColor !== "black"){
-        taskTick.style.backgroundColor = "black";
-    }
-    else{
-        taskTick.style.backgroundColor = "white";
-    }
-    // }
-})
 document.addEventListener("keypress", (event) => {
     if (event.key === "r"){reload()}});

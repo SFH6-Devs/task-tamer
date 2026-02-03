@@ -281,12 +281,20 @@ form textarea{
 
     
 } 
+.taskimg.is-complete{
+    background-color: #000000;
+}
 .taskdeets{
     
     display: flex;
-    gap: 20px;
+    flex-direction: column;
+    gap: 4px;
     max-width: fit-content;
     flex-grow: 1; 
+}
+.taskdesc{
+    font-size: 0.75rem;
+    margin: 0;
 }
 .taskhead{
     display: flex;
